@@ -1,6 +1,6 @@
 import java.util.Stack;
 
-public class RPLCalc {
+public class RPNCalc {
     public static String calculate(String expression) {
         //create stack object
         Stack<String> numbers = new Stack<>();

@@ -8,7 +8,7 @@ public class Generator {
         int numsLength = nums.length, operationsLength = operations.length;
 
         //prepare array to hold expressions
-        //0 is RPL; 1 is Infix
+        //0 is RPN; 1 is Infix
         String[] result = new String[2];
         result[0] = "";
         result[1] = "";
@@ -20,7 +20,7 @@ public class Generator {
         result[1] += num1 + " ";
 
         //adds to each expression
-        //0 = RPL in format "number " + "number operation "
+        //0 = RPN in format "number " + "number operation "
         //1 = Infix in format "number " + "operation number "
         for (int i = 0; i < numberOfOperations; i++) {
             double num2 = nums[StdRandom.uniformInt(numsLength)];

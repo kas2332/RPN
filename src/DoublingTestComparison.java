@@ -9,7 +9,7 @@ public class DoublingTestComparison {
         int max = Integer.parseInt(args[0]);
 
         //create vars
-        double timeRPL, timeInfix;
+        double timeRPN, timeInfix;
         String[] string;
 
         //create expression with max operations
@@ -19,18 +19,18 @@ public class DoublingTestComparison {
             //create the expression
             string = Generator.generateString(i);
 
-            //start with RPL
+            //start with RPN
             //start the stopwatch
-            Stopwatch swRPL = new Stopwatch();
+            Stopwatch swRPN = new Stopwatch();
 
             //loop is to increase time for the calculator
             //increasing max makes Generator.generateString take too long
             //10_000 is good here, normally takes about a minute
             //< 10_000 is a bit too fast, harder to see time differences
             for (int j = 0; j < 10_000; j++) {
-                RPLCalc.calculate(string[0]);
+                RPNCalc.calculate(string[0]);
             }
-            timeRPL = swRPL.elapsedTime();
+            timeRPN = swRPN.elapsedTime();
 
             //repeat process with Infix
             Stopwatch swInfix = new Stopwatch();
@@ -40,7 +40,7 @@ public class DoublingTestComparison {
             timeInfix = swInfix.elapsedTime();
 
             //print results
-            StdOut.printf("%8d Operations \tRPL: %10.2f seconds \tInfix: %10.2f seconds\n", i, timeRPL, timeInfix);
+            StdOut.printf("%8d Operations \tRPN: %10.2f seconds \tInfix: %10.2f seconds\n", i, timeRPN, timeInfix);
         }
     }
 }
